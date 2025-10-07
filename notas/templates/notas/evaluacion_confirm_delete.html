@@ -1,0 +1,11 @@
+{% extends 'notas/base.html' %}
+
+{% block content %}
+  <h2>Eliminar Evaluación</h2>
+  <p>¿Estás seguro de que deseas eliminar esta evaluación de <strong>{{ object.estudiante.nombre }}</strong> en el curso <strong>{{ object.curso }}</strong>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'evaluacion_list' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

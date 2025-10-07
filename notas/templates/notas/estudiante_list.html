@@ -1,0 +1,27 @@
+{% extends 'notas/base.html' %}
+{% block content %}
+  <a class="btn btn-primary mb-3" href="{% url 'estudiante_create' %}">Nuevo Estudiante</a>
+  <table class="table table-striped">
+    <thead><tr><th>ID</th><th>Foto</th><th>Nombre</th><th>Email</th><th>Acciones</th></tr></thead>
+    <tbody>
+      {% for e in estudiantes %}
+        <tr>
+          <td>{{ e.id }}</td>
+          <td>
+            {% if e.foto %}
+              <img src="{{ e.foto.url }}" style="height:60px;">
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td><a href="{% url 'estudiante_detail' e.pk %}">{{ e.nombre }}</a></td>
+          <td>{{ e.email }}</td>
+          <td>
+            <a class="btn btn-sm btn-warning" href="{% url 'estudiante_update' e.pk %}">Editar</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'estudiante_delete' e.pk %}">Eliminar</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

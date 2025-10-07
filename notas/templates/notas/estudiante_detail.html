@@ -1,0 +1,24 @@
+{% extends 'notas/base.html' %}
+{% block content %}
+  <h2>{{ estudiante.nombre }}</h2>
+  {% if estudiante.foto %}
+    <img src="{{ estudiante.foto.url }}" class="img-thumbnail" style="max-width:200px;">
+  {% endif %}
+  <p>Email: {{ estudiante.email }}</p>
+
+  <h3>Evaluaciones</h3>
+  <a class="btn btn-primary mb-2" href="{% url 'evaluacion_create' %}?estudiante={{ estudiante.id }}">Agregar Evaluación</a>
+  <ul class="list-group">
+    {% for ev in estudiante.evaluaciones.all %}
+      <li class="list-group-item">
+        {{ ev.curso }} — {{ ev.nota }} — {{ ev.get_estado_display }}
+        <a class="btn btn-sm btn-warning float-end ms-2" href="{% url 'evaluacion_update' ev.pk %}">Editar</a>
+        <a class="btn btn-sm btn-danger float-end" href="{% url 'evaluacion_delete' ev.pk %}">Eliminar</a>
+      </li>
+    {% empty %}
+      <li class="list-group-item">No hay evaluaciones.</li>
+    {% endfor %}
+  </ul>
+
+  <a class="btn btn-secondary mt-3" href="{% url 'estudiante_list' %}">Volver</a>
+{% endblock %}

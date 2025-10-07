@@ -1,0 +1,30 @@
+{% extends 'notas/base.html' %}
+
+{% block content %}
+  <a class="btn btn-primary mb-3" href="{% url 'evaluacion_create' %}">Nueva Evaluación</a>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Estudiante</th>
+        <th>Curso</th>
+        <th>Nota</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in evaluaciones %}
+        <tr>
+          <td>{{ e.id }}</td>
+          <td>{{ e.estudiante.nombre }}</td>
+          <td>{{ e.curso }}</td>
+          <td>{{ e.nota }}</td>
+          <td>
+            <a class="btn btn-sm btn-warning" href="{% url 'evaluacion_update' e.pk %}">Editar</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'evaluacion_delete' e.pk %}">Eliminar</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
